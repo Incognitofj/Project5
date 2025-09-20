@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Архив статей</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/article.css' %}"> 
+  
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <a href="#" class="logo">БЛОГ</a>
+            <img src="https://cashpo-design.ru/userfiles/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8/cvety1.jpg" alt="Цветы" class="header-image">
+        </div>
+    </header>
+    
+    <nav class="nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="#" class="nav-link">Главная</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Категории</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Об авторе</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+      
+    <main class="container">
+        <h1 style="font-family: 'Times New Roman', Times, serif; margin-bottom: 25px; text-align: center; color: #2E7D32;">Архив статей</h1>
+        
+        <div class="archive">
+            {% for post in posts %}
+            <article class="one-post">
+                <h2 class="post-title">
+                  <a href="{% url 'get_article' article_id=post.id %}" class="article-link">
+                    {{ post.title }}
+                   </a>
+              
+               </h2>
+                <div class="article-info">
+                    <div class="article-author">{{ post.author.username}}</div>
+                    <div class="article-created-date">{{ post.created_date}}</div>
+                </div>
+                <p class="article-text">{{ post.get_excerpt }}</p>
+                <a href="#" class="read-more">Читать далее</a>
+            </article>
+            {% endfor %}
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="copyright">© 2025 Блог. Все права защищены.</div>
+            <div class="social-links">
+                <a href="#" class="social-link">ВКонтакте</a>
+                <a href="#" class="social-link">Telegram</a>
+                <a href="#" class="social-link">Instagram</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

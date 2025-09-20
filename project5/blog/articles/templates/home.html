@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная страница - Мой Блог{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Все статьи</h1>
+    <a href="{% url 'create_post' %}" class="btn">Создать новую статью</a>
+</div>
+
+<div class="articles-grid">
+    {% for article in articles %}
+        <article class="article-card">
+            <a href="{% url 'get_article' article.id %}" class="article-title">
+                {{ article.title }}
+            </a>
+            <div class="article-meta">
+                <strong>Автор:</strong> {{ article.author.username }} • 
+                <strong>Дата:</strong> {{ article.created_date|date:"d.m.Y H:i" }}
+            </div>
+            <p class="article-excerpt">{{ article.get_excerpt }}</p>
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <h2>Статей пока нет</h2>
+            <p>Будьте первым, кто создаст статью!</p>
+            <a href="{% url 'create_post' %}" class="btn">Создать статью</a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
